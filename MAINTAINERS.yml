@@ -410,6 +410,7 @@ Allwinner Platforms:
   maintainers:
     - khaidox
   files:
+    - boards/luckfox/luckfox_lume/
     - boards/xunlong/opi_zero2w/
     - dts/arm/allwinner/
     - dts/arm64/allwinner/
