@@ -12,9 +12,10 @@
 #include <zephyr/sys/util.h>
 
 #define CCU_NODE                 DT_NODELABEL(ccu)
+#define UART2_BUS_CTRL_OFFSET    0xE08U
 #define UART3_BUS_CTRL_OFFSET    0xE0CU
-#define UART3_BUS_GATE           BIT(0)
-#define UART3_BUS_RESET_DEASSERT BIT(16)
+#define UART_BUS_GATE            BIT(0)
+#define UART_BUS_RESET_DEASSERT  BIT(16)
 
 #define THEAD_E907_MXSTATUS            0x7c0
 #define THEAD_E907_MXSTATUS_THEADISAEE BIT(22)
@@ -34,9 +35,19 @@ void arch_cache_init(void)
 
 void soc_early_init_hook(void)
 {
-	if (DT_NODE_HAS_STATUS(DT_NODELABEL(uart3), okay) && DT_NODE_HAS_STATUS(CCU_NODE, okay)) {
+	if (!DT_NODE_HAS_STATUS(CCU_NODE, okay)) {
+		return;
+	}
+
+	if (DT_NODE_HAS_STATUS(DT_NODELABEL(uart2), okay)) {
+		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + UART2_BUS_CTRL_OFFSET;
+
+		sys_set_bits(reg, UART_BUS_RESET_DEASSERT | UART_BUS_GATE);
+	}
+
+	if (DT_NODE_HAS_STATUS(DT_NODELABEL(uart3), okay)) {
 		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + UART3_BUS_CTRL_OFFSET;
 
-		sys_set_bits(reg, UART3_BUS_RESET_DEASSERT | UART3_BUS_GATE);
+		sys_set_bits(reg, UART_BUS_RESET_DEASSERT | UART_BUS_GATE);
 	}
 }
