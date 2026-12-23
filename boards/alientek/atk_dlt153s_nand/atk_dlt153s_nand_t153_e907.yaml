@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: atk_dlt153s_nand/t153/e907
+name: Alientek ATK-DLT153S NAND (T153 E907)
+vendor: alientek
+type: mcu
+arch: riscv
+ram: 3308
+toolchain:
+  - zephyr
