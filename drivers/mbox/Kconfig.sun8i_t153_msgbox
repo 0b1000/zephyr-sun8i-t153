@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config MBOX_SUN8I_T153_MSGBOX
+	bool "Allwinner T153 (sun8i-t153) message box driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_T153_MSGBOX_ENABLED
+	help
+	  Driver for the Allwinner T153 multi-user message box mailbox
+	  controller used for inter-processor signaling between the
+	  Cortex-A7 cluster and the XuanTie E907 coprocessor.
