@@ -43,6 +43,11 @@
 	};
 };
 
+&msgbox_rv {
+	interrupt-parent = <&clic>;
+	interrupts = <182 0>;
+};
+
 &uart2 {
 	interrupt-parent = <&clic>;
 	interrupts = <20 0>;
