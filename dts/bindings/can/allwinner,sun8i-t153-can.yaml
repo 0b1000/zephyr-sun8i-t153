@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner T153 (sun8i-t153) Bosch M_CAN controller
+
+compatible: "allwinner,sun8i-t153-can"
+
+include: ["bosch,m_can-base.yaml", base.yaml]
+
+properties:
+  reg:
+    required: true
+    description: Register spaces for m_can and message_ram.
+
+  reg-names:
+    required: true
+
+  interrupts:
+    required: true
+
+  interrupt-names:
+    required: true
+
+  clock-frequency:
+    type: int
+    default: 40000000
+    description: CAN core clock frequency in Hz.

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config CAN_SUN8I_T153
+	bool "Allwinner T153 (sun8i-t153) M_CAN driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_T153_CAN_ENABLED
+	select CAN_MCAN
+	help
+	  Enable Bosch M_CAN driver wrapper for Allwinner T153
+	  (sun8i-t153) CAN controllers.
