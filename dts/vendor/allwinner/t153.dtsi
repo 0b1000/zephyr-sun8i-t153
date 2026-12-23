@@ -19,6 +19,13 @@
 			status = "disabled";
 		};
 
+		msgbox_rv: mailbox@1a06000 {
+			compatible = "allwinner,sun8i-t153-msgbox";
+			reg = <0x01a06000 0x1000>, <0x03003000 0x1000>;
+			#mbox-cells = <1>;
+			status = "disabled";
+		};
+
 		uart2: serial@2602000 {
 			compatible = "ns16550";
 			reg = <0x02602000 0x400>;
