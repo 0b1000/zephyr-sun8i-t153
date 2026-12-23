@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: atk_dlt153s_nand
+  full_name: Alientek ATK-DLT153S NAND
+  vendor: alientek
+  socs:
+    - name: t153
