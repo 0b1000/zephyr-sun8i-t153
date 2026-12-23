@@ -26,6 +26,22 @@
 			status = "disabled";
 		};
 
+		i2c1: i2c@2511000 {
+			compatible = "allwinner,sun6i-a31-i2c";
+			reg = <0x02511000 0x400>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c4: i2c@2514000 {
+			compatible = "allwinner,sun6i-a31-i2c";
+			reg = <0x02514000 0x400>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
 		uart2: serial@2602000 {
 			compatible = "ns16550";
 			reg = <0x02602000 0x400>;
@@ -40,9 +56,86 @@
 			status = "disabled";
 		};
 
+		uart7: serial@2607000 {
+			compatible = "ns16550";
+			reg = <0x02607000 0x400>;
+			reg-shift = <2>;
+			status = "disabled";
+		};
+
 		pio: syscon@3604000 {
 			compatible = "syscon";
 			reg = <0x03604000 0x900>;
+			status = "disabled";
+		};
+
+		gpioa: gpio@3604080 {
+			compatible = "allwinner,sun8i-t153-gpio";
+			reg = <0x03604080 0x80>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <24>;
+			status = "disabled";
+		};
+
+		gpiob: gpio@3604100 {
+			compatible = "allwinner,sun8i-t153-gpio";
+			reg = <0x03604100 0x80>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <15>;
+			status = "disabled";
+		};
+
+		gpiod: gpio@3604200 {
+			compatible = "allwinner,sun8i-t153-gpio";
+			reg = <0x03604200 0x80>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <24>;
+			status = "disabled";
+		};
+
+		gpioe: gpio@3604280 {
+			compatible = "allwinner,sun8i-t153-gpio";
+			reg = <0x03604280 0x80>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <10>;
+			status = "disabled";
+		};
+
+		gpioj: gpio@3604500 {
+			compatible = "allwinner,sun8i-t153-gpio";
+			reg = <0x03604500 0x80>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <16>;
+			status = "disabled";
+		};
+
+		gpiok: gpio@3604580 {
+			compatible = "allwinner,sun8i-t153-gpio";
+			reg = <0x03604580 0x80>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <12>;
+			status = "disabled";
+		};
+
+		spi2: spi@4027000 {
+			compatible = "allwinner,sun8i-t153-spi";
+			reg = <0x04027000 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		can1: can@4541800 {
+			compatible = "allwinner,sun8i-t153-can";
+			reg = <0x04541800 0x400>, <0x0453d000 0x4400>;
+			reg-names = "m_can", "message_ram";
+			bosch,mram-cfg = <0x0 0 0 64 64 64 32 32>;
 			status = "disabled";
 		};
 	};

@@ -43,6 +43,37 @@
 	status = "okay";
 };
 
+&gpioa {
+	status = "okay";
+};
+
+&gpiob {
+	status = "okay";
+};
+
+&gpiod {
+	status = "okay";
+};
+
+&gpioe {
+	status = "okay";
+};
+
+&gpioj {
+	status = "okay";
+};
+
+&gpiok {
+	status = "okay";
+};
+
+/*
+ * Note: spi2, uart7, i2c1, i2c4, and can1 are owned by mainline Linux on
+ * atk-dlt153s-nand (spi2 hosts the ESP-Hosted overlay). Keep them disabled
+ * here by default to avoid dual-core clock/pinmux ownership conflicts; enable
+ * via devicetree overlay when reassigned to E907.
+ */
+
 &uart2 {
 	current-speed = <115200>;
 	status = "okay";
