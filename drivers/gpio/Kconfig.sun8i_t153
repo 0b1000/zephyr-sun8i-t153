@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config GPIO_SUN8I_T153
+	bool "Allwinner T153 (sun8i-t153) V3-layout GPIO driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_T153_GPIO_ENABLED
+	help
+	  Enable GPIO driver support for Allwinner T153 (sun8i-t153)
+	  V3-layout PIO banks.
