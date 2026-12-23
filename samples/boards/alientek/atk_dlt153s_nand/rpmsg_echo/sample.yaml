@@ -1,0 +1,10 @@
+sample:
+  description: OpenAMP RPMsg echo sample for ATK-DLT153S-NAND E907
+  name: atk_dlt153s_nand_rpmsg_echo
+tests:
+  sample.boards.atk_dlt153s_nand.rpmsg_echo:
+    platform_allow:
+      - atk_dlt153s_nand/t153/e907
+    tags:
+      - ipc
+      - openamp
