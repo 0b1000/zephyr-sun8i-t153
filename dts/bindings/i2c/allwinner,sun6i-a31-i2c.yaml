@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner sun6i-a31 / sun8i-t153 TWI (I2C) controller
+
+compatible: "allwinner,sun6i-a31-i2c"
+
+include: [i2c-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: false
+
+  input-clock-frequency:
+    type: int
+    default: 24000000
+    description: Input APB clock frequency in Hz.

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config I2C_SUN6I
+	bool "Allwinner sun6i / sun8i-t153 TWI (I2C) driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN6I_A31_I2C_ENABLED
+	help
+	  Enable polling-mode controller I2C driver for Allwinner
+	  sun6i-a31 / sun8i-t153 TWI controllers.
