@@ -35,6 +35,10 @@
 	status = "okay";
 };
 
+&msgbox_rv {
+	status = "okay";
+};
+
 &pio {
 	status = "okay";
 };
