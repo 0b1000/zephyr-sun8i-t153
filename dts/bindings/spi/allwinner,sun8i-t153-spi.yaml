@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner sun6i / sun8i-t153 SPI controller
+
+compatible: "allwinner,sun8i-t153-spi"
+
+include: [spi-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: false
+
+  clock-frequency:
+    type: int
+    default: 24000000
+    description: Input module clock frequency in Hz.
+
+  fifo-depth:
+    type: int
+    default: 64
+    description: Hardware TX/RX FIFO depth in bytes.
