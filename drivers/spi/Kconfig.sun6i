@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SPI_SUN6I
+	bool "Allwinner sun6i / sun8i-t153 SPI controller driver"
+	default y
+	depends on DT_HAS_ALLWINNER_SUN8I_T153_SPI_ENABLED
+	help
+	  Enable polling-mode master SPI driver for Allwinner sun6i /
+	  sun8i-t153 SPI controllers.
