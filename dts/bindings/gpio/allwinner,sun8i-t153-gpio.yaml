@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner T153 (sun8i-t153) V3-layout GPIO bank controller
+
+compatible: "allwinner,sun8i-t153-gpio"
+
+include: [gpio-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+    description: Register range for this GPIO bank (0x80 bytes in V3 layout).
+
+  interrupts:
+    required: false
+    description: Optional CLIC interrupt line for bank edge/level interrupts.
+
+  ngpios:
+    default: 32
+
+  gpio-reserved-ranges:
+    type: array
+
+  "#gpio-cells":
+    const: 2
+
+gpio-cells:
+  - pin
+  - flags
