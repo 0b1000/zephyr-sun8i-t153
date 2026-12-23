@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Allwinner T153 (sun8i-t153) multi-user message box mailbox controller
+
+compatible: "allwinner,sun8i-t153-msgbox"
+
+include: [base.yaml, mailbox-controller.yaml]
+
+properties:
+  reg:
+    required: true
+    description: |
+      Two register regions: local (RX) message box registers followed by
+      remote (TX) message box registers.
+
+  interrupts:
+    required: true
+
+mbox-cells:
+  - channel
