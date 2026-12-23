@@ -30,6 +30,12 @@ Supported Features
 - Multi-user message box mailbox controller (``msgbox_rv``: RX ``0x01a06000``,
   TX ``0x03003000``, CLIC IRQ ``182``)
 - OpenAMP resource table (``.resource_table``) for Linux ``remoteproc``
+- V3-layout GPIO banks ``gpioa``, ``gpiob``, ``gpiod``, ``gpioe``, ``gpioj``,
+  and ``gpiok`` (enabled by default; shared with Linux, so do not clear
+  bank-wide IRQ registers or repurpose Linux-owned pins such as ``PK10``)
+- Optional (disabled by default to avoid dual-core ownership conflicts with
+  mainline Linux; enable via devicetree overlay): ``SPI2``, ``UART7``, ``I2C1``,
+  ``I2C4``, and ``CAN1``
 
 Memory Map (shared with Linux)
 ==============================
@@ -64,6 +70,53 @@ Connections and Serial Consoles
 
 When multiple USB-to-serial adapters are attached, ``/dev/ttyACM*`` numbering
 may swap; use ``/dev/serial/by-id/`` paths to distinguish them reliably.
+
+Expansion Header (3.3 V Signals)
+====================================
+
+.. list-table:: Expansion header peripheral status and pin mapping
+   :header-rows: 1
+
+   * - Peripheral / Pins
+     - Default Status
+     - Pins / Mux
+     - Notes
+   * - ``uart2``
+     - ``okay``
+     - ``PB0`` (TX), ``PB1`` (RX), func 2
+     - Zephyr E907 console (115200 8N1)
+   * - Free GPIO
+     - ``okay`` (banks enabled)
+     - ``PK7``, ``PK8``, ``PK9``, ``PK11``, ``PE8``, ``PA23``, ``PJ1``
+     - Do **not** touch ``PK10`` (used by Linux ``pwm0_ch6_pk_pins``)
+   * - ``spi2``
+     - ``disabled``
+     - ``PE1`` (CS0), ``PE2`` (CLK), ``PE3`` (MOSI), ``PE4`` (MISO), func 6
+     - Owned by Linux ESP-Hosted overlay; CCU ``0xF10``/``0xF14``,
+       CLIC IRQ ``34``, polling FIFO
+   * - ``uart7``
+     - ``disabled``
+     - ``PJ4`` / ``PJ5``, func 7
+     - Enabled in Linux base DTS; CCU ``0xE20``, CLIC IRQ ``25``
+   * - ``i2c1`` (``TWI1``)
+     - ``disabled``
+     - ``PB4`` / ``PB5``, func 2
+     - Enabled in Linux base DTS; CCU ``0xE84``, CLIC IRQ ``27``, polling
+   * - ``i2c4`` (``TWI4``)
+     - ``disabled``
+     - ``PD22`` / ``PD23``, func 5
+     - Enabled in Linux base DTS; CCU ``0xE90``, CLIC IRQ ``30``, polling
+   * - ``can1`` (Bosch M_CAN)
+     - ``disabled``
+     - ``PJ14`` / ``PJ15``, func 3
+     - Enabled in Linux base DTS; ``0x04541800`` + MRAM ``0x0453d000``,
+       CLIC IRQ ``160``/``161``
+
+.. note::
+
+   The 1.8 V ``GPIO0``/``GPIO1``/``GPIO2``/``GPIO4`` (``IRQ-IO0/1/2/4``) pins
+   on the expansion header are not yet mapped to SoC pins in this port pending board
+   schematic confirmation.
 
 Building and Loading
 ********************

@@ -48,6 +48,18 @@
 	interrupts = <182 0>;
 };
 
+&i2c1 {
+	interrupt-parent = <&clic>;
+	interrupts = <27 0>;
+	input-clock-frequency = <24000000>;
+};
+
+&i2c4 {
+	interrupt-parent = <&clic>;
+	interrupts = <30 0>;
+	input-clock-frequency = <24000000>;
+};
+
 &uart2 {
 	interrupt-parent = <&clic>;
 	interrupts = <20 0>;
@@ -58,4 +70,53 @@
 	interrupt-parent = <&clic>;
 	interrupts = <21 0>;
 	clock-frequency = <24000000>;
+};
+
+&uart7 {
+	interrupt-parent = <&clic>;
+	interrupts = <25 0>;
+	clock-frequency = <24000000>;
+};
+
+&gpioa {
+	interrupt-parent = <&clic>;
+	interrupts = <81 0>;
+};
+
+&gpiob {
+	interrupt-parent = <&clic>;
+	interrupts = <83 0>;
+};
+
+&gpiod {
+	interrupt-parent = <&clic>;
+	interrupts = <87 0>;
+};
+
+&gpioe {
+	interrupt-parent = <&clic>;
+	interrupts = <89 0>;
+};
+
+&gpioj {
+	interrupt-parent = <&clic>;
+	interrupts = <99 0>;
+};
+
+&gpiok {
+	interrupt-parent = <&clic>;
+	interrupts = <156 0>;
+};
+
+&spi2 {
+	interrupt-parent = <&clic>;
+	interrupts = <34 0>;
+	clock-frequency = <24000000>;
+};
+
+&can1 {
+	interrupt-parent = <&clic>;
+	interrupts = <160 0>, <161 0>;
+	interrupt-names = "int0", "int1";
+	clock-frequency = <40000000>;
 };
