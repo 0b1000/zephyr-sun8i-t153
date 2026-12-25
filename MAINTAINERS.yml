@@ -384,6 +384,31 @@ Aesc Platform:
   labels:
     - "platform: Aesc Silicon"
 
+Alientek ATK-DLT153S (Allwinner T153) Platform:
+  status: maintained
+  maintainers:
+    - "0b1000"
+  files:
+    - boards/alientek/atk_dlt153s_nand/
+    - drivers/can/Kconfig.sun8i_t153
+    - drivers/can/can_sun8i_t153.c
+    - drivers/gpio/Kconfig.sun8i_t153
+    - drivers/gpio/gpio_sun8i_t153.c
+    - drivers/i2c/Kconfig.sun6i
+    - drivers/i2c/i2c_sun6i.c
+    - drivers/mbox/Kconfig.sun8i_t153_msgbox
+    - drivers/mbox/mbox_sun8i_t153_msgbox.c
+    - drivers/spi/Kconfig.sun6i
+    - drivers/spi/spi_sun6i.c
+    - dts/bindings/can/allwinner,sun8i-t153-can.yaml
+    - dts/bindings/gpio/allwinner,sun8i-t153-gpio.yaml
+    - dts/bindings/i2c/allwinner,sun6i-a31-i2c.yaml
+    - dts/bindings/mbox/allwinner,sun8i-t153-msgbox.yaml
+    - dts/bindings/spi/allwinner,sun8i-t153-spi.yaml
+    - samples/boards/alientek/atk_dlt153s_nand/
+  labels:
+    - "platform: Allwinner"
+
 Alif Semiconductor Platforms:
   status: maintained
   maintainers:
