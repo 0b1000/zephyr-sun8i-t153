@@ -6,6 +6,8 @@ set(SOC_LINKER_SCRIPT
   CACHE INTERNAL ""
 )
 
+zephyr_include_directories(.)
+
 zephyr_sources(
   irq_context.S
   soc.c

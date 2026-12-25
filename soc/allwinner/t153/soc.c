@@ -49,72 +49,51 @@ void arch_cache_init(void)
 	sys_cache_instr_enable();
 }
 
+struct t153_ccu_bus_gate {
+	uint32_t offset;
+	bool enabled;
+};
+
+static const struct t153_ccu_bus_gate t153_bus_gates[] = {
+	{ MSGBOX_RV_BUS_CTRL_OFFSET, DT_NODE_HAS_STATUS(DT_NODELABEL(msgbox_rv), okay) },
+	{ UART2_BUS_CTRL_OFFSET, DT_NODE_HAS_STATUS(DT_NODELABEL(uart2), okay) },
+	{ UART3_BUS_CTRL_OFFSET, DT_NODE_HAS_STATUS(DT_NODELABEL(uart3), okay) },
+	{ UART7_BUS_CTRL_OFFSET, DT_NODE_HAS_STATUS(DT_NODELABEL(uart7), okay) },
+	{ TWI1_BUS_CTRL_OFFSET, DT_NODE_HAS_STATUS(DT_NODELABEL(i2c1), okay) },
+	{ TWI4_BUS_CTRL_OFFSET, DT_NODE_HAS_STATUS(DT_NODELABEL(i2c4), okay) },
+};
+
 void soc_early_init_hook(void)
 {
 	if (!DT_NODE_HAS_STATUS(CCU_NODE, okay)) {
 		return;
 	}
 
-	if (DT_NODE_HAS_STATUS(DT_NODELABEL(msgbox_rv), okay)) {
-		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + MSGBOX_RV_BUS_CTRL_OFFSET;
+	const mem_addr_t ccu_base = DT_REG_ADDR(CCU_NODE);
 
-		sys_set_bits(reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
-	}
-
-	if (DT_NODE_HAS_STATUS(DT_NODELABEL(uart2), okay)) {
-		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + UART2_BUS_CTRL_OFFSET;
-
-		sys_set_bits(reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
-	}
-
-	if (DT_NODE_HAS_STATUS(DT_NODELABEL(uart3), okay)) {
-		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + UART3_BUS_CTRL_OFFSET;
-
-		sys_set_bits(reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
-	}
-
-	if (DT_NODE_HAS_STATUS(DT_NODELABEL(uart7), okay)) {
-		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + UART7_BUS_CTRL_OFFSET;
-
-		sys_set_bits(reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
-	}
-
-	if (DT_NODE_HAS_STATUS(DT_NODELABEL(i2c1), okay)) {
-		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + TWI1_BUS_CTRL_OFFSET;
-
-		sys_set_bits(reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
-	}
-
-	if (DT_NODE_HAS_STATUS(DT_NODELABEL(i2c4), okay)) {
-		const mem_addr_t reg = DT_REG_ADDR(CCU_NODE) + TWI4_BUS_CTRL_OFFSET;
-
-		sys_set_bits(reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
+	for (size_t i = 0U; i < ARRAY_SIZE(t153_bus_gates); i++) {
+		if (t153_bus_gates[i].enabled) {
+			sys_set_bits(ccu_base + t153_bus_gates[i].offset,
+				     BUS_RESET_DEASSERT | BUS_CLK_GATE);
+		}
 	}
 
 	if (DT_NODE_HAS_STATUS(DT_NODELABEL(spi2), okay)) {
-		const mem_addr_t clk_reg = DT_REG_ADDR(CCU_NODE) + SPI2_CLK_OFFSET;
-		const mem_addr_t bus_reg = DT_REG_ADDR(CCU_NODE) + SPI2_BUS_CTRL_OFFSET;
-
 		/* Source SPI2 module clock from osc24M (mux=0, div=1) and enable gate. */
-		sys_write32(MOD_CLK_GATE, clk_reg);
-		sys_set_bits(bus_reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
+		sys_write32(MOD_CLK_GATE, ccu_base + SPI2_CLK_OFFSET);
+		sys_set_bits(ccu_base + SPI2_BUS_CTRL_OFFSET,
+			     BUS_RESET_DEASSERT | BUS_CLK_GATE);
 	}
 
 	if (DT_NODE_HAS_STATUS(DT_NODELABEL(can1), okay)) {
-		const mem_addr_t mbus_reg = DT_REG_ADDR(CCU_NODE) + CAN_MBUS_GATE_OFFSET;
-		const mem_addr_t mbus_assoc_reg = DT_REG_ADDR(CCU_NODE) +
-						  CAN_MBUS_GATE_ASSOC_OFFSET;
-		const mem_addr_t sys_reg = DT_REG_ADDR(CCU_NODE) + CAN_SYS_RST_OFFSET;
-		const mem_addr_t clk_reg = DT_REG_ADDR(CCU_NODE) + CAN1_CLK_OFFSET;
-		const mem_addr_t bus_reg = DT_REG_ADDR(CCU_NODE) + CAN1_BUS_CTRL_OFFSET;
-
 		/* Enable both associated can-mbus-gate bits (SDK ccu-sun8iw22.c:285-289). */
-		sys_set_bits(mbus_reg, CAN_MBUS_GATE_BIT);
-		sys_set_bits(mbus_assoc_reg, CAN_MBUS_GATE_ASSOC_BIT);
-		sys_set_bits(sys_reg, BUS_RESET_DEASSERT);
+		sys_set_bits(ccu_base + CAN_MBUS_GATE_OFFSET, CAN_MBUS_GATE_BIT);
+		sys_set_bits(ccu_base + CAN_MBUS_GATE_ASSOC_OFFSET, CAN_MBUS_GATE_ASSOC_BIT);
+		sys_set_bits(ccu_base + CAN_SYS_RST_OFFSET, BUS_RESET_DEASSERT);
 		/* Set CAN1 module clock to 40 MHz (PLL_PERI0_400M / 10) and enable gate. */
-		sys_write32((sys_read32(clk_reg) & ~CAN1_CLK_M_MASK) | CAN1_CLK_40M_DIV |
-			    MOD_CLK_GATE, clk_reg);
-		sys_set_bits(bus_reg, BUS_RESET_DEASSERT | BUS_CLK_GATE);
+		sys_write32((sys_read32(ccu_base + CAN1_CLK_OFFSET) & ~CAN1_CLK_M_MASK) |
+			    CAN1_CLK_40M_DIV | MOD_CLK_GATE, ccu_base + CAN1_CLK_OFFSET);
+		sys_set_bits(ccu_base + CAN1_BUS_CTRL_OFFSET,
+			     BUS_RESET_DEASSERT | BUS_CLK_GATE);
 	}
 }
