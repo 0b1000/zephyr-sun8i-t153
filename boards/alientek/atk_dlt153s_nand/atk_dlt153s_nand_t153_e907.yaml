@@ -6,6 +6,6 @@ name: Alientek ATK-DLT153S NAND (T153 E907)
 vendor: alientek
 type: mcu
 arch: riscv
-ram: 3308
+ram: 2800
 toolchain:
   - zephyr

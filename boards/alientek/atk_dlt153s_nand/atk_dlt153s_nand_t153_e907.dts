@@ -16,9 +16,9 @@
 		zephyr,sram = &e907_ram;
 	};
 
-	e907_ram: memory@421c5000 {
+	e907_ram: memory@42144000 {
 		compatible = "mmio-sram";
-		reg = <0x421c5000 0x0033b000>;
+		reg = <0x42144000 0x002bc000>;
 		device_type = "memory";
 	};
 };

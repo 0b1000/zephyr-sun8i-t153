@@ -22,7 +22,7 @@ Supported Features
 ==================
 
 - XuanTie E907 core with I-cache, D-cache, and hardware F/D FPU
-- 3308 KiB reserved DRAM at ``0x421c5000`` (matching Linux ``e907_dram``)
+- 2800 KiB reserved DRAM at ``0x42144000`` (matching Linux ``e907_dram``)
 - ECLIC interrupt controller at ``0x30800000`` (256 sources, ``intctlbits=5``,
   configured with ``CONFIG_CLIC_PARAMETER_MNLBITS=2``)
 - RISC-V machine timer at ``0x3000bff8`` / ``0x30004000`` (24 MHz)
@@ -55,12 +55,9 @@ Memory Map (shared with Linux)
    * - ``vdev0vring1``
      - ``0x42142000``
      - ``0x2000`` (8 KiB)
-   * - ``e907_shared``
-     - ``0x42144000``
-     - ``0x81000`` (516 KiB)
    * - ``e907_dram``
-     - ``0x421c5000``
-     - ``0x33b000`` (3308 KiB)
+     - ``0x42144000``
+     - ``0x2bc000`` (2800 KiB)
 
 Connections and Serial Consoles
 ===============================
