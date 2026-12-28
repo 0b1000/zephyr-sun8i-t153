@@ -1,7 +1,7 @@
 .. SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
 .. SPDX-License-Identifier: Apache-2.0
 
-ATK-DLT153S-NAND E907 RPMsg Echo
+ATK-DLT153S E907 RPMsg Echo
 ################################
 
 Demonstrates bidirectional OpenAMP RPMsg communication between mainline Linux
@@ -14,8 +14,8 @@ Building
 
 .. code-block:: sh
 
-   cmake -B build -S samples/boards/alientek/atk_dlt153s_nand/rpmsg_echo -GNinja \
-     -DBOARD=atk_dlt153s_nand/t153/e907
+   cmake -B build -S samples/boards/alientek/atk_dlt153s/rpmsg_echo -GNinja \
+     -DBOARD=atk_dlt153s/t153/e907
    cmake --build build
 
 Testing on Linux

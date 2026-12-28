@@ -1,16 +1,16 @@
 .. SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
 .. SPDX-License-Identifier: Apache-2.0
 
-.. zephyr:board:: atk_dlt153s_nand
+.. zephyr:board:: atk_dlt153s
 
 Overview
 ********
 
-The Alientek ATK-DLT153S-NAND is a development board based on the Allwinner
+The Alientek ATK-DLT153S is a development board based on the Allwinner
 T153 (``sun8i-t153``) SoC featuring a quad-core Cortex-A7 cluster and a
 XuanTie E907 RISC-V coprocessor.
 
-The ``atk_dlt153s_nand/t153/e907`` target runs Zephyr on the E907 core.
+The ``atk_dlt153s/t153/e907`` target runs Zephyr on the E907 core.
 Mainline Linux (``sun8i-t153``) loads the firmware through ``remoteproc0``
 (``1a00000.remoteproc``) and communicates over ``sun6i-msgbox`` and OpenAMP
 RPMsg.
@@ -125,7 +125,7 @@ directory):
 .. code-block:: sh
 
    cmake -B build -S samples/hello_world -GNinja \
-     -DBOARD=atk_dlt153s_nand/t153/e907
+     -DBOARD=atk_dlt153s/t153/e907
    cmake --build build
 
 Copy ``build/zephyr/zephyr.elf`` (or a stripped copy) to
@@ -142,10 +142,10 @@ Expected output on ``UART2``:
 .. code-block:: text
 
    *** Booting Zephyr OS build ... ***
-   Hello World! atk_dlt153s_nand/t153/e907
+   Hello World! atk_dlt153s/t153/e907
 
 RPMsg Echo Sample
 =================
 
-See ``samples/boards/alientek/atk_dlt153s_nand/rpmsg_echo`` for bidirectional
+See ``samples/boards/alientek/atk_dlt153s/rpmsg_echo`` for bidirectional
 Linux ↔ E907 OpenAMP RPMsg echo verification using ``/dev/rpmsg0``.

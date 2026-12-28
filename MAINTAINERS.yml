@@ -389,7 +389,7 @@ Alientek ATK-DLT153S (Allwinner T153) Platform:
   maintainers:
     - "0b1000"
   files:
-    - boards/alientek/atk_dlt153s_nand/
+    - boards/alientek/atk_dlt153s/
     - drivers/can/Kconfig.sun8i_t153
     - drivers/can/can_sun8i_t153.c
     - drivers/gpio/Kconfig.sun8i_t153
@@ -405,7 +405,7 @@ Alientek ATK-DLT153S (Allwinner T153) Platform:
     - dts/bindings/i2c/allwinner,sun6i-a31-i2c.yaml
     - dts/bindings/mbox/allwinner,sun8i-t153-msgbox.yaml
     - dts/bindings/spi/allwinner,sun8i-t153-spi.yaml
-    - samples/boards/alientek/atk_dlt153s_nand/
+    - samples/boards/alientek/atk_dlt153s/
   labels:
     - "platform: Allwinner"
 

@@ -17,7 +17,7 @@
 #include <openamp/open_amp.h>
 #include <resource_table.h>
 
-/* Reserved shared memory matching Linux sun8i-t153-atk-dlt153s-nand.dts */
+/* Reserved shared memory matching Linux sun8i-t153-atk-dlt153s.dts */
 #define SHM_START_ADDR 0x42100000UL
 #define SHM_SIZE       0x00044000UL /* vdev0buffer + vring0 + vring1 */
 
